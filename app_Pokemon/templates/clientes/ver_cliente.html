@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Clientes</h3>
+<table class="table table-striped">
+  <thead><tr>
+    <th>Nombre</th><th>Email</th><th>Teléfono</th><th>Tipo</th><th>Acciones</th>
+  </tr></thead>
+  <tbody>
+    {% for c in clientes %}
+    <tr>
+      <td>{{ c.nombre_cliente }}</td>
+      <td>{{ c.email }}</td>
+      <td>{{ c.telefono }}</td>
+      <td>{{ c.tipo_entrenador }}</td>
+      <td>
+        <a class="btn btn-sm btn-info" href="{% url 'actualizar_cliente' c.id %}">Editar</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'borrar_cliente' c.id %}">Borrar</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No hay clientes.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

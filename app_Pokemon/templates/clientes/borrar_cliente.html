@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>¿Eliminar cliente {{ cliente.nombre_cliente }}?</h3>
+<form method="post">{% csrf_token %}
+  <button type="submit" class="btn btn-danger">Confirmar borrar</button>
+  <a class="btn btn-secondary" href="{% url 'ver_cliente' %}">Cancelar</a>
+</form>
+{% endblock %}

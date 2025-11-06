@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Actualizar Cliente</h3>
+<form method="post" action="{% url 'realizar_actualizacion_cliente' cliente.id %}">{% csrf_token %}
+  <input name="nombre_cliente" value="{{ cliente.nombre_cliente }}" class="form-control mb-2">
+  <input name="email" value="{{ cliente.email }}" class="form-control mb-2">
+  <input name="direccion" value="{{ cliente.direccion }}" class="form-control mb-2">
+  <input name="telefono" value="{{ cliente.telefono }}" class="form-control mb-2">
+  <input name="tipo_entrenador" value="{{ cliente.tipo_entrenador }}" class="form-control mb-2">
+  <input name="puntos_lealtad" value="{{ cliente.puntos_lealtad }}" class="form-control mb-2" type="number">
+  <button class="btn btn-primary" type="submit">Actualizar</button>
+</form>
+{% endblock %}
